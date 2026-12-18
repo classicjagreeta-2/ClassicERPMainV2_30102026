@@ -232,6 +232,7 @@
     <Compile Include="Models\MODULE.cs" />
     <Compile Include="Models\PageModel.cs" />
     <Compile Include="Models\Services.cs" />
+    <Compile Include="Models\SYSUSERPARA.cs" />
     <Compile Include="Models\User.cs" />
     <Compile Include="Models\USER_JAG.cs" />
     <Compile Include="Models\USER_SCHEMA_LINK.cs" />

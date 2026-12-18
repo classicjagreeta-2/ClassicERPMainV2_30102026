@@ -29,8 +29,10 @@ namespace ClassicErpMainV2.Areas.Admin.Controllers
             var schemaPrefix = "";
             var tablePrefix = "";
             _repo = new UserAccessRepository(connStr);
+            var paralist=_repo.LoadUSERPARA();
+            var paradata = paralist.FirstOrDefault();
             _passwordPolicy = new PasswordPolicyService();
-            _policy = new PasswordPolicy { MinLength = 6, MaxLength = 15, MinNumericChars = 1, MinAlphaChars = 1, MinSpecialChars = 0 };
+            _policy = new PasswordPolicy { MinLength = paradata.MINPWDLENGTH, MaxLength = paradata.MAXPWDLENGTH, MinNumericChars = paradata.NOOFNUMINPWD, MinAlphaChars = paradata.NOOFTXTINPWD, MinSpecialChars = paradata.NOOFSPCHINPWD };
             //var asas  = Helpers.UserInfo.getUserName;
             //var aaa  = Session["Isauthenticate"].ToString();
         }

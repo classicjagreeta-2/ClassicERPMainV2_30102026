@@ -192,6 +192,18 @@ namespace ClassicErpMainV2.Areas.Admin.Data
             }
         }
 
+        public List<SYSUSERPARA> LoadUSERPARA()
+        {
+            using (var cnn = Open())
+            using (var cmd = cnn.CreateCommand())
+            {
+                cmd.CommandText = "SELECT * FROM SYSUSERPARA ";
+                using (var rdr = cmd.ExecuteReader())
+                {
+                    return rdr.MapToList<SYSUSERPARA>();
+                }
+            }
+        }
         // ---- connection / command factory --------------------------------------------
 
 
